@@ -5,34 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rafim Studio — MD Rafim Hossen (Rafim)</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header { background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 5%; position: sticky; top: 0; z-index: 20; }
-    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; min-height: 100vh; }
+    header { background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 5%; position: sticky; top: 0; z-index: 30; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
     .brand { font-weight: 700; color: #38bdf8; text-decoration: none; font-size: 1.1rem; }
-    .site-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    .site-nav ul { list-style: none; display: flex; gap: 16px; }
+    .site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .site-nav ul { list-style: none; display: flex; gap: 16px; flex-wrap: wrap; }
+    .site-nav__item { display: inline-flex; align-items: center; }
     .site-nav__link { color: #e2e8f0; text-decoration: none; font-size: 0.95rem; }
-    .site-nav__actions { display: flex; align-items: center; gap: 10px; }
-    .tw_button { background: #38bdf8; color: #082f49; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .site-nav__toggle { display: none; background: #334155; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
-    .hero { max-width: 860px; margin: 40px auto; padding: 0 20px; text-align: center; }
-    .site-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 10px; }
-    .sub-title { color: #94a3b8; margin-bottom: 24px; }
-    .website-generator { background: #1e293b; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; text-align: left; }
+    .site-nav__link:hover { color: #38bdf8; }
+    .site-nav__actions { display: flex; align-items: center; gap: 12px; }
+    .login_link_home { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+    .tw_button { background: #38bdf8; color: #082f49; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-block; }
+    .site-nav__toggle { display: none; background: #334155; color: #f8fafc; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; align-items: center; gap: 6px; }
+    @media (max-width: 768px) {
+      .site-nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-top: 10px; }
+      .site-nav.is-open { display: flex; }
+      .site-nav ul { flex-direction: column; width: 100%; gap: 10px; }
+      .site-nav__toggle { display: inline-flex; }
+    }
+    .hero { max-width: 900px; margin: 40px auto; padding: 0 20px; text-align: center; position: relative; }
+    .site-title { font-size: clamp(1.9rem, 4vw, 2.75rem); margin-bottom: 10px; font-weight: 800; }
+    .sub-title { color: #94a3b8; margin-bottom: 24px; font-size: 1rem; }
+    .prompt-drop-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); z-index: 40; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+    .prompt-drop-overlay.is-active { display: flex; }
+    .website-generator { background: #1e293b; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 18px; text-align: left; box-shadow: 0 14px 35px rgba(0,0,0,0.35); }
     .wg-composer__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; color: #cbd5e1; flex-wrap: wrap; gap: 8px; }
-    .textarea-div { min-height: 90px; background: #0f172a; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 12px; color: #fff; outline: none; }
+    .wg-chip { display: inline-flex; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
+    .wg-chip input { background: transparent; border: none; color: #f8fafc; outline: none; font-size: 0.85rem; }
+    .wg-chip__remove { cursor: pointer; display: inline-flex; align-items: center; }
+    .inputs-container { position: relative; }
+    .textarea-div { min-height: 96px; max-height: 220px; overflow-y: auto; background: #0f172a; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 12px; color: #f8fafc; outline: none; }
+    .textarea-div:focus { border-color: #38bdf8; }
     .wg-composer__bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
-    .website-generator-button { background: #22c55e; color: #052e16; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-    .loading-circular-spinner { display: none; }
+    .wg-composer__pills, .wg-composer__actions, .voice_recorder .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .wg-composer__pill, .wg-composer__icon-btn { background: #334155; color: #f8fafc; border: none; padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 6px; }
+    .wg-composer__pill:hover, .wg-composer__icon-btn:hover { background: #475569; }
+    .website-generator-button { background: #22c55e; color: #052e16; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .website-generator-button:hover { background: #16a34a; color: #ffffff; }
+    .loading-circular-spinner { display: none; width: 16px; height: 16px; }
     .is-loading .loading-circular-spinner { display: inline-block; }
-    .output-preview { margin-top: 14px; background: #0b1120; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; color: #e2e8f0; white-space: pre-wrap; font-size: 0.9rem; }
-    .sproof { max-width: 860px; margin: 36px auto; padding: 0 20px; }
-    .sproof-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px; }
+    .output-preview { margin-top: 14px; background: #0b1120; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; color: #e2e8f0; white-space: pre-wrap; font-size: 0.92rem; }
+    .sproof { max-width: 900px; margin: 36px auto; padding: 0 20px; }
+    .sproof-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; }
+    .sproof-l { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .sproof-txt h2 { font-size: 1.25rem; margin-bottom: 6px; }
     .sproof-txt p { color: #94a3b8; font-size: 0.95rem; }
-    .error-toast { display: none; position: fixed; bottom: 16px; right: 16px; background: #7f1d1d; color: #fecaca; padding: 10px 14px; border-radius: 8px; z-index: 50; }
-    footer { text-align: center; padding: 24px 16px; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; }
+    .lightbox_container { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; align-items: center; justify-content: center; }
+    .lightbox_container.is-open { display: flex; }
+    .error-toast { display: none; position: fixed; bottom: 16px; right: 16px; background: #7f1d1d; color: #fecaca; padding: 12px 16px; border-radius: 10px; z-index: 60; }
+    .error-toast.is-visible { display: block; }
+    footer { text-align: center; padding: 24px 16px; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 48px; }
   </style>
 </head>
 <body>
@@ -40,7 +64,7 @@
     <div class="nav-wrap">
       <a href="#hero" class="brand">MD Rafim Hossen (Rafim)</a>
       <nav id="top-nav" class="site-nav" aria-label="Primary Navigation">
-        <ul>
+        <ul class="site-nav__list">
           <li class="site-nav__item">
             <a class="site-nav__link" href="https://mytechbangla4.blogspot.com">
               <span class="site-nav__label">Tech &amp; Sports Blog</span>
@@ -61,11 +85,24 @@
           <div class="login_signin link">
             <a href="https://github.com/u7455r" class="login_link_home menu_item_link login">GitHub (u7455r)</a>
           </div>
-          <a href="#hero" class="sign_up_attr tw_button black_bg go-to-section-focus" data-gtag="header" data-buttontype="scroll" data-id="hero">Free Access</a>
+          <a href="#hero" class="sign_up_attr tw_button black_bg go-to-section-focus" data-gtag="header" data-buttontype="scroll" data-id="hero">Build for free</a>
         </div>
       </nav>
       <button type="button" class="site-nav__toggle menu_button" aria-controls="top-nav" aria-expanded="false" aria-label="Open menu">
-        Menu
+        <span class="site-nav__toggle-open">
+          <svg preserveAspectRatio="none" overflow="visible" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Icons">
+              <path id="Vector" d="M15 12.1201C15.3 12.1201 15.5498 12.37 15.5498 12.6699C15.5498 12.9699 15.3 13.2197 15 13.2197H1C0.7 13.2197 0.450195 12.9699 0.450195 12.6699C0.450236 12.37 0.700024 12.1201 1 12.1201H15ZM15 7.4502C15.3 7.45022 15.5498 7.70002 15.5498 8C15.5498 8.29998 15.3 8.54978 15 8.5498H1C0.7 8.5498 0.450195 8.3 0.450195 8C0.450202 7.70001 0.700004 7.4502 1 7.4502H15ZM15 2.78027C15.3 2.7803 15.5498 3.03009 15.5498 3.33008C15.5498 3.63004 15.3 3.87986 15 3.87988H1C0.700016 3.87988 0.450222 3.63006 0.450195 3.33008C0.450195 3.03008 0.7 2.78027 1 2.78027H15Z" fill="#f8fafc"/>
+            </g>
+          </svg>
+        </span>
+        <span class="site-nav__toggle-close" style="display:none;">
+          <svg preserveAspectRatio="none" overflow="visible" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="Icons">
+              <path id="Union" d="M13.6099 1.60993C13.8199 1.39998 14.1702 1.40007 14.3902 1.60993C14.6002 1.81993 14.6002 2.17021 14.3902 2.39021L8.77985 7.99958L14.3902 13.6099C14.6002 13.8199 14.6002 14.1702 14.3902 14.3902C14.2803 14.5001 14.1404 14.5503 14.0006 14.5504C13.8606 14.5504 13.7199 14.5002 13.6099 14.3902L7.99958 8.77986L2.39021 14.3902C2.2803 14.5001 2.14044 14.5503 2.00056 14.5504C1.86056 14.5504 1.71993 14.5002 1.60993 14.3902C1.40007 14.1802 1.39998 13.8299 1.60993 13.6099L7.21931 7.99958L1.60993 2.39021C1.40007 2.18019 1.39998 1.82989 1.60993 1.60993C1.81989 1.39998 2.1702 1.40007 2.39021 1.60993L7.99958 7.21931L13.6099 1.60993Z" fill="#f8fafc"/>
+            </g>
+          </svg>
+        </span>
       </button>
     </div>
   </header>
@@ -73,48 +110,191 @@
   <main id="main" role="main">
     <div class="tw-lp-theme" data-tw-theme="Theme/common-hero@home">
       <div class="hero animated-section dark_blue only-light new without-shadow home-composer is-in rv-hero-sweep fit-window" id="hero">
-        <div class="text-container">
-          <h1 class="site-title td0 hl-sweep">Start from whatever you have.</h1>
-          <p class="sub-title td1 sub-sweep">Built by MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh • Free Mode Active</p>
+        <div class="for-animation"></div>
+        <div class="container rv-body">
+          <div class="text-container">
+            <h1 class="site-title td0 hl-sweep">Start from whatever you have.</h1>
+            <p class="sub-title td1 sub-sweep">MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh • Free Mode Active</p>
+          </div>
+
+          <div class="prompt-drop-overlay wg-composer-drop" aria-hidden="true">
+            <div class="prompt-drop-overlay__inner">
+              <img class="lazy" width="24" height="24" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" alt="File" />
+              <div class="prompt-drop-overlay__title">Add files</div>
+              <div class="desc">Drag and drop files here to attach them to your message.</div>
+            </div>
+          </div>
+
+          <div class="website-generator wg-composer new only-light">
+            <div class="container">
+              <div class="website-generator-container">
+                <div class="website-generator-content new-generator-content wg-composer__content">
+                  <div class="website-generator-border wg-composer__field">
+                    <span class="wg-composer__streak" aria-hidden="true"></span>
+
+                    <div class="wg-composer__top">
+                      <span>Creator: <strong>MD Rafim Hossen (Rafim)</strong></span>
+                      <span id="creditStatus">Credits: ∞ (Free Mode)</span>
+                    </div>
+
+                    <div class="website-generator-header wg-composer__attachments">
+                      <div class="wg-composer__att-row">
+                        <div class="wg-composer__chips"></div>
+                        <div class="figma-input-parent input-parent wg-chip wg-chip--figma" style="display:none">
+                          <div class="figma-input-holder input-holder">
+                            <span class="wg-chip__media">
+                              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <g><g>
+                                  <path d="M5.25067 16C6.76837 16 8.00012 14.8053 8.00012 13.3333V10.6666H5.25067C3.73297 10.6666 2.50122 11.8613 2.50122 13.3333C2.50122 14.8053 3.73297 16 5.25067 16Z" fill="#0ACF83"/>
+                                  <path d="M2.50122 7.99998C2.50122 6.52798 3.73297 5.33331 5.25067 5.33331H8.00012V10.6666H5.25067C3.73297 10.6666 2.50122 9.47198 2.50122 7.99998Z" fill="#A259FF"/>
+                                  <path d="M2.50122 2.66667C2.50122 1.19467 3.73297 0 5.25067 0H8.00012V5.33331H5.25067C3.73297 5.33331 2.50122 4.13867 2.50122 2.66667Z" fill="#F24E1E"/>
+                                  <path d="M8.00012 0H10.7496C12.2673 0 13.499 1.19467 13.499 2.66667C13.499 4.13867 12.2673 5.33333 10.7496 5.33333L8.00012 5.33331V0Z" fill="#FF7262"/>
+                                  <path d="M13.499 7.99998C13.499 9.47198 12.2673 10.6666 10.7496 10.6666C9.23188 10.6666 8.00012 9.47198 8.00012 7.99998C8.00012 6.52798 9.23188 5.33333 10.7496 5.33333C12.2673 5.33333 13.499 6.52798 13.499 7.99998Z" fill="#1ABCFE"/>
+                                </g></g>
+                              </svg>
+                            </span>
+                            <span class="wg-chip__text">
+                              <input type="text" name="figma_url" placeholder="Paste your Figma or project link here..." autocomplete="off" aria-label="Figma link" />
+                              <span class="wg-chip__desc wg-chip__desc--idle">Link</span>
+                              <span class="wg-chip__desc wg-chip__desc--loading" style="display:none;">Importing…</span>
+                            </span>
+                            <span class="figma-input-close input-close wg-chip__remove" role="button" tabindex="0" aria-label="Remove link">
+                              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                                <g><path d="M13.6099 1.60993C13.8199 1.39998 14.1702 1.40007 14.3902 1.60993C14.6002 1.81993 14.6002 2.17021 14.3902 2.39021L8.77985 7.99958L14.3902 13.6099C14.6002 13.8199 14.6002 14.1702 14.3902 14.3902C14.2803 14.5001 14.1404 14.5503 14.0006 14.5504C13.8606 14.5504 13.7199 14.5002 13.6099 14.3902L7.99958 8.77986L2.39021 14.3902C2.2803 14.5001 2.14044 14.5503 2.00056 14.5504C1.86056 14.5504 1.71993 14.5002 1.60993 14.3902C1.40007 14.1802 1.39998 13.8299 1.60993 13.6099L7.21931 7.99958L1.60993 2.39021C1.40007 2.18019 1.39998 1.82989 1.60993 1.60993C1.81989 1.39998 2.1702 1.40007 2.39021 1.60993L7.99958 7.21931L13.6099 1.60993Z" fill="currentColor"/></g>
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="figma-preview-holder wg-chip wg-chip--figma" style="display:none">
+                        <div class="figma-preview-container">
+                          <span class="wg-chip__text">
+                            <span class="node-name wg-chip__name"></span>
+                            <span class="wg-chip__desc">Design preview</span>
+                          </span>
+                          <div class="image-wrapper" hidden></div>
+                          <span class="figma-preview-close wg-chip__remove" role="button" tabindex="0" aria-label="Remove design">×</span>
+                        </div>
+                      </div>
+                      <div class="prompt-images-container" style="display:none"></div>
+                    </div>
+
+                    <div class="inputs-container">
+                      <div class="wg-composer__placeholder" aria-hidden="true" style="color:#64748b; font-size:0.85rem; margin-bottom:6px;">
+                        <span class="wg-ph">Add what you already have and describe what you want…</span>
+                      </div>
+                      <div id="description" class="textarea-div is-empty custom-scroll-transparent tenweb_input website-generator-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Add what you already have and describe what you want…" data-placeholder="Add what you already have and describe what you want…" data-min-height="80" data-max-height="160" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" inputmode="text" data-form-type="other"></div>
+                    </div>
+
+                    <div class="website-generator-footer wg-composer__bar">
+                      <div class="website-generator-footer-tooltip" style="display:none;">Additional inputs ready.</div>
+                      <div class="wg-composer__pills">
+                        <button type="button" class="wg-composer__pill wg-composer__files" aria-haspopup="true" aria-expanded="false" aria-label="Add files">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <g><path d="M5.485 15.023C4.515 15.023 3.566 14.669 2.849 13.952C1.289 12.392 1.719 10.032 3.011 8.74095L7.19 4.56195C8.053 3.69795 9.556 3.69995 10.419 4.56195C11.309 5.45195 11.309 6.89995 10.419 7.78995L7.096 11.113C6.881 11.328 6.534 11.328 6.319 11.113C6.104 10.898 6.104 10.551 6.319 10.336L9.642 7.01295C10.103 6.55195 10.103 5.80095 9.642 5.33995C9.196 4.89395 8.418 4.89295 7.968 5.33995L3.789 9.51895C2.868 10.441 2.583 12.129 3.627 13.175C4.709 14.258 6.481 14.182 7.658 13.004L11.91 8.75195C13.436 7.22495 13.436 4.74095 11.91 3.21395C10.386 1.68995 7.901 1.68795 6.373 3.21395L2.782 6.80495C2.567 7.01995 2.22 7.01995 2.005 6.80495C1.79 6.58995 1.79 6.24295 2.005 6.02795L5.596 2.43695C7.553 0.480953 10.735 0.482953 12.688 2.43695C13.635 3.38395 14.158 4.64395 14.158 5.98395C14.158 7.32395 13.636 8.58295 12.688 9.52995L8.436 13.782C7.611 14.607 6.537 15.024 5.486 15.024L5.485 15.023Z" fill="currentColor"/></g>
+                          </svg>
+                          <span class="wg-composer__pill-label">Add your files</span>
+                        </button>
+                        <button type="button" class="wg-composer__pill wg-composer__start" aria-haspopup="true" aria-expanded="false" aria-label="Add links" data-tip="Start from what you have">
+                          <span class="wg-composer__pill-label">Add links</span>
+                          <span class="wg-composer__stack"></span>
+                        </button>
+                      </div>
+
+                      <div class="voice_recorder">
+                        <div class="timer" style="display:none;">
+                          <span class="indicator"></span>
+                          <span class="time">00:30</span>
+                        </div>
+                        <div class="wave" data-wave-color="#f8fafc"></div>
+                        <div class="wg-composer__voice-controls" style="display:none;">
+                          <div class="controls">
+                            <button type="button" class="discard prompt_btn wg-composer__icon-btn" aria-label="Discard recording">Discard</button>
+                            <button type="button" class="save prompt_btn wg-composer__send-btn" aria-label="Use recording">Use</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="wg-composer__actions">
+                        <button type="button" class="prompt_btn prompt_btn_voice wg-composer__icon-btn" aria-label="Voice input">
+                          <div class="tooltip-holder">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                              <g><path d="M12.6006 6.34961C12.9004 6.34987 13.1504 6.60055 13.1504 6.90039V7.53027C13.1502 10.18 11.1303 12.3399 8.56055 12.6201V14.4502H11.6299V15.5498H4.37988V14.4502H7.4502V12.6201C4.88029 12.3401 2.8605 10.1801 2.86035 7.53027V6.90039C2.86035 6.60039 3.11016 6.34961 3.41016 6.34961C3.71013 6.34964 3.95996 6.60041 3.95996 6.90039V7.53027C3.96012 9.7601 5.77015 11.5703 8 11.5703C10.2299 11.5703 12.0399 9.76014 12.04 7.53027V6.90039C12.04 6.60048 12.29 6.34976 12.5898 6.34961H12.6006ZM8 0.450195C9.73 0.450195 11.1299 1.86008 11.1299 3.58008V7.58008C11.1298 9.31005 9.71998 10.71 8 10.71V10.7197C6.27005 10.7197 4.87012 9.3098 4.87012 7.58984V3.58008C4.87012 1.85012 6.27005 0.450259 8 0.450195ZM8 1.5498C6.88005 1.54987 5.96973 2.46012 5.96973 3.58008V7.58984C5.96973 8.7098 6.88005 9.62005 8 9.62012C9.12 9.62012 10.0303 8.70984 10.0303 7.58984V3.58008C10.0303 2.46008 9.12 1.5498 8 1.5498Z" fill="currentColor"/></g>
+                            </svg>
+                            <span class="prompt_tooltip">Voice</span>
+                          </div>
+                        </button>
+
+                        <button type="button" class="no-count website-generator-button wg-composer__send-btn rounded" aria-label="Generate">
+                          <span>Generate Free</span>
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <g><path d="M7.60965 1.10965C7.74208 0.970916 7.93065 0.923564 8.10672 0.960241C8.12316 0.963573 8.13866 0.970091 8.15457 0.974889C8.17189 0.980101 8.18944 0.984623 8.20633 0.991491C8.21685 0.995852 8.22641 1.00213 8.2366 1.00712C8.29133 1.03321 8.34404 1.06591 8.38992 1.10965L13.01 5.72977C13.22 5.93977 13.22 6.29005 13.01 6.51005C12.9001 6.61994 12.7603 6.67011 12.6204 6.6702C12.4804 6.6702 12.3398 6.62005 12.2298 6.51005L8.55008 2.83036V14.5003C8.5499 14.8 8.30002 15.0499 8.00027 15.0501C7.70038 15.0501 7.44967 14.8001 7.44949 14.5003V2.83036L3.7698 6.51005C3.65986 6.61992 3.52006 6.67017 3.38016 6.6702C3.24027 6.6702 3.10047 6.61986 2.99051 6.51005C2.78051 6.30005 2.78051 5.94977 2.99051 5.72977L7.60965 1.10965Z" fill="currentColor"/></g>
+                          </svg>
+                          <div class="loading-circular-spinner">
+                            <div class="loader white">
+                              <svg class="circular" viewBox="25 25 50 50">
+                                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10"></circle>
+                              </svg>
+                            </div>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="rafimOutput" class="output-preview">Ready for MD Rafim Hossen (Rafim). Enter your prompt above and click "Generate Free" — 0 credits deducted.</div>
+                    <span class="prompt_btn_upload" hidden></span>
+                    <span class="prompt_btn_figma" hidden></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="website-generator wg-composer new only-light">
-          <div class="wg-composer__top">
-            <span>Owner: <strong>MD Rafim Hossen</strong></span>
-            <span id="creditBadge">Credits: Unlimited (Free)</span>
+        <div class="lightbox_container">
+          <div class="lightbox_inner_container">
+            <div class="lighbox_close">
+              <img class="lazy" width="12" height="12" alt="Close" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%208%208%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" />
+            </div>
+            <div class="image_title" hidden></div>
+            <div class="lightbox_inner">
+              <div class="image_holder custom-scroll"></div>
+            </div>
           </div>
-
-          <div class="inputs-container">
-            <div id="description" class="textarea-div custom-scroll-transparent tenweb_input website-generator-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Add what you already have and describe what you want…"></div>
-          </div>
-
-          <div class="website-generator-footer wg-composer__bar">
-            <span style="color: #94a3b8; font-size: 0.85rem;">Channels: @bdgiveaways24 • @bdgivewaychat</span>
-            <button type="button" class="no-count website-generator-button wg-composer__send-btn rounded" aria-label="Generate">
-              <span>Run Free</span>
-              <span class="loading-circular-spinner">...</span>
-            </button>
-          </div>
-
-          <div id="rafimOutput" class="output-preview">Ready for MD Rafim Hossen (Rafim). Enter text above and click "Run Free" — zero credit limit.</div>
         </div>
       </div>
     </div>
 
-    <section class="sproof" id="sp" aria-label="Rafim Info">
-      <div class="sproof-card">
-        <div class="sproof-l">
-          <img class="lazy sproof-bg" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20816%20976%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" alt="MD Rafim Hossen" loading="lazy" decoding="async" width="64" height="64" />
-          <div class="sproof-txt">
-            <h2>MD Rafim Hossen (Rafim)</h2>
-            <p>Kasba, Brahmanbaria, Bangladesh • Telegram: @bdgiveaways24 &amp; @bdgivewaychat • Blog: mytechbangla4.blogspot.com</p>
-          </div>
+    <div class="tw-lp-section tw-lp-inset">
+      <div class="tw-ground tw-ground--white tw-bleed" data-part="sp">
+        <div class="tw-shared" data-tw-shared="social-proof">
+          <section class="eg eg-section eg-section--tablet--bp-t eg-section--mobile--bp-m">
+            <div class="eg-section__inner">
+              <div data-new="shared-social-proof" class="tw-new-html tw-bp-desktop--bp-d tw-bp-tablet--bp-t tw-bp-mobile--bp-m">
+                <section class="sproof" id="sp" aria-label="MD Rafim Hossen Profile">
+                  <div class="sproof-card">
+                    <div class="sproof-l">
+                      <img class="lazy sproof-bg" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20816%20976%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" alt="MD Rafim Hossen" loading="lazy" decoding="async" width="64" height="64" data-tw-sized />
+                      <canvas class="sproof-globe" aria-hidden="true"></canvas>
+                      <div class="sproof-txt">
+                        <h2>MD Rafim Hossen (Rafim)</h2>
+                        <p>Kasba, Brahmanbaria, Bangladesh • Telegram: @bdgiveaways24 &amp; @bdgivewaychat • Blog: mytechbangla4.blogspot.com • GitHub: u7455r</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <div class="error-toast" role="alert">
+    <div class="icon">
+      <img class="lazy" width="14" height="14" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2014%2014%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" alt="Error" />
+    </div>
     <div class="error-content">
       <div class="title"></div>
       <div class="desc"></div>
@@ -122,45 +302,77 @@
   </div>
 
   <footer>
-    © 2026 MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh
+    © 2026 MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh • Free Mode Active
   </footer>
 
   <script>
     (function () {
+      const toggleBtn = document.querySelector(".site-nav__toggle");
+      const topNav = document.getElementById("top-nav");
+      if (toggleBtn && topNav) {
+        toggleBtn.addEventListener("click", function () {
+          const isOpen = topNav.classList.toggle("is-open");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      const linksBtn = document.querySelector(".wg-composer__start");
+      const figmaParent = document.querySelector(".figma-input-parent");
+      const figmaClose = document.querySelector(".figma-input-close");
+      if (linksBtn && figmaParent) {
+        linksBtn.addEventListener("click", function () {
+          figmaParent.style.display = figmaParent.style.display === "none" ? "inline-flex" : "none";
+        });
+      }
+      if (figmaClose && figmaParent) {
+        figmaClose.addEventListener("click", function () {
+          figmaParent.style.display = "none";
+        });
+      }
+
       const genBtn = document.querySelector(".website-generator-button");
       const editor = document.getElementById("description");
       const output = document.getElementById("rafimOutput");
-      const creditBadge = document.getElementById("creditBadge");
+      const creditStatus = document.getElementById("creditStatus");
+      let runCount = 0;
 
       if (genBtn && editor && output) {
-        let count = 0;
         genBtn.addEventListener("click", function () {
-          count += 1;
-          const promptText = (editor.innerText || "").trim();
-          if (creditBadge) {
-            creditBadge.textContent = "Credits: Unlimited (Free • #" + count + ")";
+          runCount += 1;
+          const promptText = (editor.innerText || editor.textContent || "").trim();
+          genBtn.classList.add("is-loading");
+
+          if (creditStatus) {
+            creditStatus.textContent = "Credits: ∞ (Free Mode • Runs: " + runCount + ")";
           }
+
           output.textContent =
             "Owner: MD Rafim Hossen (Rafim)\n" +
             "Location: Kasba, Brahmanbaria, Bangladesh\n" +
-            "Free Mode: Active (0 credits used)\n" +
-            "Input: " + (promptText || "Empty input — ready");
+            "Status: Free Mode Active (0 credits used, Run #" + runCount + ")\n" +
+            "Prompt: " + (promptText || "No text entered — ready for your input");
+
+          setTimeout(function () {
+            genBtn.classList.remove("is-loading");
+          }, 150);
         });
       }
 
       const two_lazyLoadInstance = {
         toLoadCount: 1,
         update: function () {
-          const lazyEls = document.querySelectorAll("img.lazy[data-src]");
-          lazyEls.forEach(function (element) {
+          const lazyElements = document.querySelectorAll(".lazy[data-src]");
+          lazyElements.forEach(function (element) {
             const bgDataValue = element.getAttribute("data-src");
             if (!bgDataValue) return;
+
             if (element.tagName === "IMG" && element.getAttribute("src") !== bgDataValue) {
               element.setAttribute("src", bgDataValue);
             }
+
             if (window.getComputedStyle(element).getPropertyValue("background-image") !== bgDataValue) {
               let style = element.getAttribute("style") || "";
-              style += "background-image: url('" + bgDataValue + "') !important;";
+              style += "background-image: " + bgDataValue + " !important;";
               element.setAttribute("style", style);
             }
           });
@@ -180,7 +392,7 @@
         }
       });
 
-      if (window.jQuery && typeof jQuery.ajaxSetup === "function") {
+      if (window.jQuery) {
         jQuery.ajaxSetup({
           complete: function () {
             two_lazyLoadInstance.update();
