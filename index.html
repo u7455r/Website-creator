@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafim Studio — MD Rafim Hossen (Rafim)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header { background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 14px 5%; position: sticky; top: 0; z-index: 20; }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 700; color: #38bdf8; text-decoration: none; font-size: 1.1rem; }
+    .site-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .site-nav ul { list-style: none; display: flex; gap: 16px; }
+    .site-nav__link { color: #e2e8f0; text-decoration: none; font-size: 0.95rem; }
+    .site-nav__actions { display: flex; align-items: center; gap: 10px; }
+    .tw_button { background: #38bdf8; color: #082f49; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .site-nav__toggle { display: none; background: #334155; color: #fff; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+    .hero { max-width: 860px; margin: 40px auto; padding: 0 20px; text-align: center; }
+    .site-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 10px; }
+    .sub-title { color: #94a3b8; margin-bottom: 24px; }
+    .website-generator { background: #1e293b; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; text-align: left; }
+    .wg-composer__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; color: #cbd5e1; flex-wrap: wrap; gap: 8px; }
+    .textarea-div { min-height: 90px; background: #0f172a; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 12px; color: #fff; outline: none; }
+    .wg-composer__bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+    .website-generator-button { background: #22c55e; color: #052e16; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .loading-circular-spinner { display: none; }
+    .is-loading .loading-circular-spinner { display: inline-block; }
+    .output-preview { margin-top: 14px; background: #0b1120; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; color: #e2e8f0; white-space: pre-wrap; font-size: 0.9rem; }
+    .sproof { max-width: 860px; margin: 36px auto; padding: 0 20px; }
+    .sproof-card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px; }
+    .sproof-txt h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .sproof-txt p { color: #94a3b8; font-size: 0.95rem; }
+    .error-toast { display: none; position: fixed; bottom: 16px; right: 16px; background: #7f1d1d; color: #fecaca; padding: 10px 14px; border-radius: 8px; z-index: 50; }
+    footer { text-align: center; padding: 24px 16px; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#hero" class="brand">MD Rafim Hossen (Rafim)</a>
+      <nav id="top-nav" class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="https://mytechbangla4.blogspot.com">
+              <span class="site-nav__label">Tech &amp; Sports Blog</span>
+            </a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="https://t.me/bdgiveaways24">
+              <span class="site-nav__label">@bdgiveaways24</span>
+            </a>
+          </li>
+          <li class="site-nav__item pricing">
+            <a class="site-nav__link" href="https://t.me/bdgivewaychat">
+              <span class="site-nav__label">@bdgivewaychat</span>
+            </a>
+          </li>
+        </ul>
+        <div class="site-nav__actions login_and_button">
+          <div class="login_signin link">
+            <a href="https://github.com/u7455r" class="login_link_home menu_item_link login">GitHub (u7455r)</a>
+          </div>
+          <a href="#hero" class="sign_up_attr tw_button black_bg go-to-section-focus" data-gtag="header" data-buttontype="scroll" data-id="hero">Free Access</a>
+        </div>
+      </nav>
+      <button type="button" class="site-nav__toggle menu_button" aria-controls="top-nav" aria-expanded="false" aria-label="Open menu">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <div class="tw-lp-theme" data-tw-theme="Theme/common-hero@home">
+      <div class="hero animated-section dark_blue only-light new without-shadow home-composer is-in rv-hero-sweep fit-window" id="hero">
+        <div class="text-container">
+          <h1 class="site-title td0 hl-sweep">Start from whatever you have.</h1>
+          <p class="sub-title td1 sub-sweep">Built by MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh • Free Mode Active</p>
+        </div>
+
+        <div class="website-generator wg-composer new only-light">
+          <div class="wg-composer__top">
+            <span>Owner: <strong>MD Rafim Hossen</strong></span>
+            <span id="creditBadge">Credits: Unlimited (Free)</span>
+          </div>
+
+          <div class="inputs-container">
+            <div id="description" class="textarea-div custom-scroll-transparent tenweb_input website-generator-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Add what you already have and describe what you want…"></div>
+          </div>
+
+          <div class="website-generator-footer wg-composer__bar">
+            <span style="color: #94a3b8; font-size: 0.85rem;">Channels: @bdgiveaways24 • @bdgivewaychat</span>
+            <button type="button" class="no-count website-generator-button wg-composer__send-btn rounded" aria-label="Generate">
+              <span>Run Free</span>
+              <span class="loading-circular-spinner">...</span>
+            </button>
+          </div>
+
+          <div id="rafimOutput" class="output-preview">Ready for MD Rafim Hossen (Rafim). Enter text above and click "Run Free" — zero credit limit.</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="sproof" id="sp" aria-label="Rafim Info">
+      <div class="sproof-card">
+        <div class="sproof-l">
+          <img class="lazy sproof-bg" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20816%20976%22%3E%3C/svg%3E" data-src="https://mytechbangla4.blogspot.com/favicon.ico" alt="MD Rafim Hossen" loading="lazy" decoding="async" width="64" height="64" />
+          <div class="sproof-txt">
+            <h2>MD Rafim Hossen (Rafim)</h2>
+            <p>Kasba, Brahmanbaria, Bangladesh • Telegram: @bdgiveaways24 &amp; @bdgivewaychat • Blog: mytechbangla4.blogspot.com</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="error-toast" role="alert">
+    <div class="error-content">
+      <div class="title"></div>
+      <div class="desc"></div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 MD Rafim Hossen (Rafim) • Kasba, Brahmanbaria, Bangladesh
+  </footer>
+
+  <script>
+    (function () {
+      const genBtn = document.querySelector(".website-generator-button");
+      const editor = document.getElementById("description");
+      const output = document.getElementById("rafimOutput");
+      const creditBadge = document.getElementById("creditBadge");
+
+      if (genBtn && editor && output) {
+        let count = 0;
+        genBtn.addEventListener("click", function () {
+          count += 1;
+          const promptText = (editor.innerText || "").trim();
+          if (creditBadge) {
+            creditBadge.textContent = "Credits: Unlimited (Free • #" + count + ")";
+          }
+          output.textContent =
+            "Owner: MD Rafim Hossen (Rafim)\n" +
+            "Location: Kasba, Brahmanbaria, Bangladesh\n" +
+            "Free Mode: Active (0 credits used)\n" +
+            "Input: " + (promptText || "Empty input — ready");
+        });
+      }
+
+      const two_lazyLoadInstance = {
+        toLoadCount: 1,
+        update: function () {
+          const lazyEls = document.querySelectorAll("img.lazy[data-src]");
+          lazyEls.forEach(function (element) {
+            const bgDataValue = element.getAttribute("data-src");
+            if (!bgDataValue) return;
+            if (element.tagName === "IMG" && element.getAttribute("src") !== bgDataValue) {
+              element.setAttribute("src", bgDataValue);
+            }
+            if (window.getComputedStyle(element).getPropertyValue("background-image") !== bgDataValue) {
+              let style = element.getAttribute("style") || "";
+              style += "background-image: url('" + bgDataValue + "') !important;";
+              element.setAttribute("style", style);
+            }
+          });
+          this.toLoadCount = 0;
+        }
+      };
+
+      if (typeof two_lazyLoadInstance !== "undefined") {
+        two_lazyLoadInstance.update();
+      } else {
+        two_lazyLoadInstance.update();
+      }
+
+      window.addEventListener("scroll", function () {
+        if (two_lazyLoadInstance.toLoadCount > 0) {
+          two_lazyLoadInstance.update();
+        }
+      });
+
+      if (window.jQuery && typeof jQuery.ajaxSetup === "function") {
+        jQuery.ajaxSetup({
+          complete: function () {
+            two_lazyLoadInstance.update();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
